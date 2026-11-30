@@ -1,9 +1,14 @@
 \begin{resumeSection}{<%= tex(skills_section.first) %>}
+<% unless skills_summary.empty? -%>
+  <%= paragraphs_tex(skills_summary) %>\par
+<% end -%>
+<% unless skill_rows.empty? -%>
   \begin{tabular}{@{}>{\bfseries}l@{\hspace{6ex}}l}
 <% skill_rows.each_with_index do |(label, text), index| -%>
     <%= inline_tex(label) %> & <%= inline_tex(text) %><%= '\\' * 2 if index < skill_rows.length - 1 %>
 <% end -%>
   \end{tabular}
+<% end -%>
 \end{resumeSection}
 
 <% unless publications.empty? -%>
@@ -19,6 +24,9 @@
 <%= experience_tex -%>
 
 \begin{resumeSection}[5]{<%= tex(recent_section.first) %>}
+<% unless recent_summary.empty? -%>
+  <%= paragraphs_tex(recent_summary) %>\par
+<% end -%>
 <% contributions.each do |contribution| -%>
   \needspace{3\baselineskip}
   \textbf{<%= inline_tex(contribution.fetch("title")) %>}\enspace
@@ -31,6 +39,9 @@
 \end{resumeSection}
 
 \begin{resumeSection}{<%= tex(award_section.first) %>}
+<% unless awards_summary.empty? -%>
+  <%= paragraphs_tex(awards_summary) %>\par
+<% end -%>
   <%= awards.map { |award| inline_tex(award) }.join("\\\\\n  ") %>
 \end{resumeSection}
 

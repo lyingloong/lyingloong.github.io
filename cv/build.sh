@@ -30,5 +30,9 @@ for variant in "$@"; do
 done
 
 for variant in "$@"; do
-    mv "$build_dir/$variant/main.pdf" "../assets/cv/CV_wanghao_$variant.pdf"
+    if [ "$variant" = professional ]; then
+        mv "$build_dir/$variant/main.pdf" ../assets/cv/CV_wanghao.pdf
+    else
+        mv "$build_dir/$variant/main.pdf" ../assets/cv/CV_wanghao_education.pdf
+    fi
 done

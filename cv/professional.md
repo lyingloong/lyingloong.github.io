@@ -140,13 +140,6 @@ A Slay the Spire mod featuring nine sword techniques, the Muzixi character, and 
 - [Code](https://github.com/lyingloong/nine-sword-techniques-sts-mod)
 - [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3554467601)
 
-### MCTrack
-
-参与开源三维多目标跟踪框架开发。
-
-- [Code](https://github.com/megvii-research/MCTrack)
-- [Pull request](https://github.com/megvii-research/MCTrack/pull/37)
-
 ## Awards
 
 - 安徽省 AI+ 信息素养大赛 二等奖（2026）

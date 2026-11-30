@@ -1,6 +1,9 @@
-<% experience_sections.each do |heading, roles| -%>
-<% next if roles.empty? -%>
+<% experience_sections.each do |heading, summary, roles| -%>
+<% next if summary.empty? && roles.empty? -%>
 \begin{resumeSection}[6]{<%= tex(heading) %>}
+<% unless summary.empty? -%>
+  <%= paragraphs_tex(summary) %>\par
+<% end -%>
 <% roles.each do |entry| -%>
   \begin{resumeEntry}
     {<%= inline_tex(entry.fetch("title")) %>}

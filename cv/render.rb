@@ -14,6 +14,9 @@ TEX_ESCAPES = {
   "~" => '\textasciitilde{}',
   "^" => '\textasciicircum{}'
 }.freeze
+# A link destination may contain nested, balanced parentheses.
+MARKDOWN_LINK = /\[(?<label>[^\]\n]+)\]\((?<destination>(?:[^()\n]|\(\g<destination>\))*)\)/
+INLINE_MARKUP = Regexp.union(/\*\*[^*]+\*\*/, /\*[^*]+\*/, MARKDOWN_LINK)
 
 def tex(value)
   value.to_s.gsub(/[\\{}$&#_%~^]/, TEX_ESCAPES)
@@ -25,19 +28,25 @@ def link(label, url)
 end
 
 def inline_tex(value)
-  tokens = value.to_s.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]\n]+\]\([^\n)]+\))/)
-  tokens.map do |token|
-    case token
-    when /\A\*\*([^*]+)\*\*\z/
-      "\\textbf{#{tex(Regexp.last_match(1))}}"
-    when /\A\*([^*]+)\*\z/
-      "\\textit{#{tex(Regexp.last_match(1))}}"
-    when /\A\[([^\]]+)\]\(([^)]+)\)\z/
-      link(Regexp.last_match(1), Regexp.last_match(2))
-    else
-      tex(token)
-    end
-  end.join
+  source = value.to_s
+  parts = []
+  position = 0
+  source.scan(INLINE_MARKUP) do
+    match = Regexp.last_match
+    parts << tex(source[position...match.begin(0)])
+    token = match[0]
+    parts << case token
+             when /\A\*\*([^*]+)\*\*\z/
+               "\\textbf{#{tex(Regexp.last_match(1))}}"
+             when /\A\*([^*]+)\*\z/
+               "\\textit{#{tex(Regexp.last_match(1))}}"
+             when /\A#{MARKDOWN_LINK}\z/
+               link(Regexp.last_match[:label], Regexp.last_match[:destination])
+             end
+    position = match.end(0)
+  end
+  parts << tex(source[position..])
+  parts.join
 end
 
 def inline_link_group(line, first_separator: " ")
@@ -67,6 +76,10 @@ end
 
 def markdown_paragraphs(source)
   source.split(/\n[ \t]*\n/).map { |paragraph| markdown_lines(paragraph) }
+end
+
+def paragraphs_tex(source)
+  markdown_paragraphs(source).map { |lines| inline_tex(lines.join(" ")) }.join("\\par\n")
 end
 
 def markdown_bullets(source)
@@ -105,7 +118,7 @@ if variant == "professional"
   education_section, skills_section, publication_section, internship_section, project_section, recent_section, award_section = sections
   contacts = header_lines.join(" · ").split(" ⋄ ")
   education_entries = markdown_paragraphs(education_section.last)
-  _, skills_sections = markdown_sections(skills_section.last, "###")
+  skills_summary, skills_sections = markdown_sections(skills_section.last, "###")
   skill_rows = skills_sections.flat_map do |title, body|
     description, bullets = markdown_bullets(body)
     rows = [description, *bullets].reject(&:empty?)
@@ -113,13 +126,15 @@ if variant == "professional"
   end
   publications = markdown_paragraphs(publication_section.last)
   experience_sections = [internship_section, project_section].map do |title, body|
-    [title, markdown_roles(markdown_sections(body, "###").last)]
+    summary, roles = markdown_sections(body, "###")
+    [title, summary, markdown_roles(roles)]
   end
-  contributions = markdown_sections(recent_section.last, "###").last.map do |title, body|
+  recent_summary, contribution_sections = markdown_sections(recent_section.last, "###")
+  contributions = contribution_sections.map do |title, body|
     description, links = markdown_bullets(body)
     { "title" => title, "description" => description, "links" => links }
   end
-  _, awards = markdown_bullets(award_section.last)
+  awards_summary, awards = markdown_bullets(award_section.last)
 
   experience_tex = render_template("experience", binding)
   content = render_template("professional", binding)
@@ -130,7 +145,8 @@ else
   education_section, gaokao_section, teaching_section = sections
   education_photo = header_lines.filter_map { |line| markdown_image(line) }.first
   education_contacts = header_lines.reject { |line| markdown_image(line) }
-  columns = markdown_sections(education_section.last, "###").last.map do |title, body|
+  education_summary, education_columns = markdown_sections(education_section.last, "###")
+  columns = education_columns.map do |title, body|
     lines = markdown_lines(body)
     logo = lines.filter_map { |line| markdown_image(line) }.first
     { "title" => title, "logo" => logo, "lines" => lines.reject { |line| markdown_image(line) } }
@@ -139,9 +155,12 @@ else
 
   undergraduate, graduate = columns
   gaokao_summary, gaokao_subjects = markdown_bullets(gaokao_section.last)
-  gaokao_caption, total, gaokao_rank = markdown_lines(gaokao_summary)
-  gaokao_total, gaokao_max = total.to_s.delete_prefix("**").delete_suffix("**").split("/", 2)
+  before_total, total, after_total = gaokao_summary.partition(/^[ \t]*(?:\*\*)?\d+[ \t]*\/[ \t]*\d+(?:\*\*)?[ \t]*$/)
+  gaokao_intro, _, gaokao_caption = before_total.strip.rpartition("\n")
+  gaokao_rank, _, gaokao_notes = after_total.strip.partition("\n")
+  gaokao_total, gaokao_max = total.strip.delete_prefix("**").delete_suffix("**").split("/", 2)
   abort "Expected a Gaokao total in score/max form in #{path}" unless gaokao_max
+  abort "Expected a caption before and a rank after the Gaokao total in #{path}" if gaokao_caption.empty? || gaokao_rank.empty?
 
   teaching_summary, teaching_sections = markdown_sections(teaching_section.last, "###")
   teaching_entries = markdown_roles(teaching_sections)

@@ -77,7 +77,11 @@ main:focus { outline: none; }
 .profile-positions p { margin: 0 0 3px; }
 .text-profile-bio { font-size: 15.5px; line-height: 1.75; }
 .text-profile-bio p { margin: 0 0 14px; }
-.text-profile-bio a, .blog-post-content a { text-decoration: underline; }
+.text-profile-bio a,
+.blog-post-content a,
+.news-list a,
+.entry-description a,
+.project-description a { text-decoration: underline; }
 .profile-portrait { margin: 5px 0 0; }
 .profile-portrait img { display: block; width: 144px; height: 180px; object-fit: cover; }
 .profile-links { display: flex; flex-wrap: wrap; gap: 6px 0; padding: 0; margin: 20px 0 0; list-style: none; font-size: 14px; }

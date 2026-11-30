@@ -1,6 +1,10 @@
 {% assign item = include.item %}
 <article class="honor-entry">
+    {% if item.year %}
+    <time class="entry-date" datetime="{{ item.year }}">{{ item.year }}</time>
+    {% else %}
     <time class="entry-date" datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %Y' }}</time>
+    {% endif %}
     <h3 class="entry-title">
         {% if item.certificate %}
         <a href="{{ item.certificate | relative_url }}" target="_blank" rel="noopener">{{ item.title }}</a>

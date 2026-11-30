@@ -22,7 +22,7 @@ for roles and projects, `date · location or subtitle` for their metadata, and
 
 Building requires Ruby 3, XeLaTeX, latexmk, TikZ, and the TeX Live Chinese
 language and recommended font packages. On Debian or Ubuntu, install them with
-`sudo apt install ruby latexmk texlive-xetex texlive-pictures texlive-lang-chinese texlive-fonts-recommended`.
+`sudo apt install ruby latexmk texlive-xetex texlive-latex-extra texlive-pictures texlive-lang-chinese texlive-fonts-recommended`.
 
 Run this command from the repository root.
 
@@ -31,8 +31,8 @@ Run this command from the repository root.
 ```
 
 Use `./cv/build.sh professional` or `./cv/build.sh education` to build a single
-version. Both PDFs go in `assets/cv/` as `CV_wanghao_professional.pdf` and
-`CV_wanghao_education.pdf`. The homepage links to the Professional CV.
+version. Both PDFs go in `assets/cv/` as `CV_wanghao.pdf` (Professional) and
+`CV_wanghao_education.pdf` (Education). The homepage links to the Professional CV.
 
 Jekyll excludes the `cv/` source directory from the published site. Commit
 the rebuilt PDFs with their source updates to publish them through GitHub Pages.

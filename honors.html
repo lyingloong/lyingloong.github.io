@@ -9,7 +9,8 @@ description: "Honors and awards of Hao Wang."
     <h1>{{ page.title }}</h1>
 </header>
 
-{% assign honors_by_year = site.honors | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
+{% assign dated_honors = site.honors | sort: "date" | reverse %}
+{% assign honors_by_year = dated_honors | group_by_exp: "item", "item.year | default: item.date | slice: 0, 4" | sort: "name" | reverse %}
 <div class="row">
     <div class="col-12 col-lg-10">
         {% for year in honors_by_year %}
