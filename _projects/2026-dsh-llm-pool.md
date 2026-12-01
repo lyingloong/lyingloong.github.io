@@ -1,6 +1,6 @@
 ---
 show: true
-selected: true
+selected: false
 group: Engineering
 width: 6
 date: 2026-11-08
