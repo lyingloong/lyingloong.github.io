@@ -84,7 +84,7 @@ Yunlong Liu, Pengfei Zhou, **Hao Wang**, Zhiqiang Qin, Ji Wu, Wangqiu Zhou, Gang
 
 #### dsh-auto-workflow
 
-工作流插件，允许用户用自然语言自定义工作流节点图，原生提供依托 github 的自动开发工作流。
+工作流插件，允许用户用自然语言自定义工作流节点图，原生提供依托 GitHub 的自动开发工作流。
 
 - [lyingloong.github.io/dsh-auto-workflow](https://lyingloong.github.io/dsh-auto-workflow/)
 - [github.com/lyingloong/dsh-auto-workflow](https://github.com/lyingloong/dsh-auto-workflow)
@@ -129,11 +129,11 @@ Yunlong Liu, Pengfei Zhou, **Hao Wang**, Zhiqiang Qin, Ji Wu, Wangqiu Zhou, Gang
 - 第三届余庆杯校园软件设计竞赛 一等奖（2026）
 - 安徽省揭榜挂帅挑战杯 一等奖 / 擂主（2025）
 - iGEM 国际基因工程机器大赛团队金奖（2025）
-- 校学生机器人大赛（RoboGame）二等奖（2025）
+- 校学生机器人大赛-RoboGame 二等奖（2025）
 - 唐仲英德育奖学金（2025、2024）
 - 优秀学生奖学金 铜奖（2025、2024）
 - 第二届余庆杯校园软件设计竞赛 优胜奖（2024）
 - 国家励志奖学金（2024）
-- 校学生机器人大赛（RoboGame）优胜奖（2024）
+- 校学生机器人大赛-RoboGame 优胜奖（2024）
 - 优秀新生奖学金 金奖（2023）
 - 全国中学生物理竞赛-CPhO 山东省二等奖（2022）
