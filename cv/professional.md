@@ -4,143 +4,125 @@
 
 lyingloong@mail.ustc.edu.cn ⋄ [github.com/lyingloong](https://github.com/lyingloong)
 
-## Education
+## 教育背景 · EDUCATION
+
+**硕士研究生（已保研）**，中国科学技术大学 [MIRA Lab](https://miralab.ai/)
+2027.09 入学
+研究方向：大模型后训练、智能体强化学习
 
 **计算机科学与技术（本科）**，中国科学技术大学，合肥
-Sep. 2023 – Present
-GPA: 3.57/4.30 (Top 35%)
+2023.09 – 2027.06
+GPA 3.57/4.30
 
-**硕士（拟入学）**，中国科学技术大学 [MIRA Lab](https://miralab.ai/)
-2027 年入学
-
-## Skills and Interests
-
-### Research
-
-大模型后训练、智能体强化学习、智能体行为的可靠评测
-
-### Interests
-
-LLM, AI-Agent, Edge AI
-
-### Skills
-
-- 熟悉神经网络与大模型训推（基于PyTorch）、部署、量化
-- 掌握模型测评，LLM-as-judge方法
-- 熟悉Agent（OpenManus等）记忆领域
-
-## Publications
+## 学术论文 · PUBLICATIONS
 
 Yunlong Liu, Pengfei Zhou, **Hao Wang**, Zhiqiang Qin, Ji Wu, Wangqiu Zhou, Gang Luo, Qi Song, Xiangyang Li.
-*ReLiB-100k: a real-world 100k-scale dataset and comprehensive benchmark for capacity estimation of retired lithium-ion batteries*. Data Mining and Knowledge Discovery (DMKD), 2026. [Code](https://github.com/moonovercotton/ReLiB-100k) [Paper](https://link.springer.com/article/10.1007/s10618-026-01204-z)
+*ReLiB-100k: a real-world 100k-scale dataset and comprehensive benchmark for capacity estimation of retired lithium-ion batteries*. Data Mining and Knowledge Discovery (DMKD), 2026.
 
-## Internship/Trainings
+## 实习经历 · INTERNSHIPS
 
 ### 寒武纪科技 - 高性能计算库开发实习生
 
-Apr. 2026 – Sep. 2026 · 合肥
+2026.04 – 2026.09 · 安徽合肥
 
-- 参与寒武纪MLU算子开发工作
-- 协助开发寒武纪计算库专用CodeAgent
+- 算子编写：基于 MLU 实现大模型解码中的重复惩罚算子 apply_repetition_penalty，包含三级和四级流水调度方案，加速比 4.3
+- 算子拆壳：将已有 BANG C 算子迁移至 torch_mlu
+- CodeAgent 优化：维护 BANG C Skills 知识库，供内部 CodeAgent 使用
 
-### 合肥灵心科技有限公司 - 模型测试工程师（实习）
+### SpikeCV（北京大学） - 科研实习生
 
-Mar. 2026 – Apr. 2026 · 中国声谷
+2026.03 – 2026.07 · 远程实习
 
-- 负责公司Qwen3.5 微调大模型测试评测，聚焦陪伴机器人场景，完成情绪识别、情感回应能力验证与效果评估
-- 搭建智能体记忆模块测评框架，实现记忆准确性、连贯性、长期记忆能力的自动化评测
-- 构建实时评测流程，输出模型测评报告，支撑模型微调与智能体功能迭代优化
+- 目标检测算法优化：用 Depth Anything V2 为多目标检测和跟踪生成深度图，优化内部模型性能
+- 数据增强：统一 KITTI 与 aiMotive 数据集，开展过采样联合训练，模型 mAP 由 0.58 提高至 0.64
+- 开源贡献：修复开源多目标跟踪框架 MCTrack 的 KITTI 评测脚本问题并合入 PR（[#37](https://github.com/megvii-research/MCTrack/pull/37)）
 
-### SpikeCV Research Group, Peking University - Research Intern
+### 合肥灵心科技 - 机器学习算法实习生
 
-Mar. 2026 – Jul. 2026 · Remote Research
+2026.03 – 2026.04 · 安徽合肥
 
-- 参与脉冲智驾相关科研调研、算法实验与方案验证
+- 陪伴模型评测：基于 G-Eval 搭建陪伴机器人对话评测框架，评估内部 Qwen3.5 微调模型
+- 记忆评测：基于 LongMemEval 构建多轮对话记忆评测框架，评估内部记忆解决方案
 
-### LINKE 实验室 - 科研实习
+### LINKE（中国科学技术大学） - 科研实习生
 
-Sep. 2024 – Jan. 2026 · 中国科学技术大学高新校区
+2024.09 – 2026.01 · 中国科学技术大学
 
-- 参与课题组日常科研工作与组会研讨，负责相关实验设计、数据处理与结果验证
-- 以共同作者身份完成论文 ReLiB-100k
+- 大学生研究计划：针对电力 / 交通 / 气象等时间序列预测场景，提出 DoubleCNN 通道感知模型，建模多变量时序通道关联
+- 论文发表：作为 ReLiB-100k 论文共同作者，参与基准实验
 
-## Selected Projects
+## 科研与竞赛项目 · RESEARCH & COMPETITION PROJECTS
 
-### 情绪大模型与记忆模块测评框架
+### 省挑战杯：基于 ROCm 的大模型端侧推理优化
 
-March 2026 - April 2026 · 实习项目
+2025 - 2026 · 安徽省揭榜挂帅挑战杯 - 一等奖/擂主
 
-- 基于G-eval实现情绪大模型的完整测评框架，包括情绪识别能力、模型基础性能等
-- 基于LongMemEval实现Agent记忆模块测评框架
-- 实习单位：合肥灵心科技有限公司
+- 发榜单位： 速显微科技
 
-### 基于Rocm的大模型端侧推理优化
+- 量化方案：面向 Qwen3-4B 端侧推理场景，主导 INT4 / INT8 量化方案设计与精度测试
+- 推理评测：基于 ROCm 软件栈完成边缘设备适配，搭建端侧 LLM 量化推理 Benchmark
 
-September 2025 - January 2026 · 安徽省揭榜挂帅挑战杯 - 一等奖/擂主
+### RoboGame：机器人视觉系统
 
-- 针对 Qwen3-4B 大模型端侧推理优化，主导INT4/INT8 量化方案
-- 基于 ROCm 栈完成边缘设备适配的端侧 LLM 量化推理Benchmark
-- 发榜单位： 合肥速显微电子科技有限公司
+2025 · 校学生机器人大赛 - 二等奖
 
-### 多变量时间序列预测
+- 视觉系统：基于 OrangePi 实现机器人实时视觉定位与姿态识别
+- 控制联调：完成 TTL 串口上下位机通信、视觉部署与自动化控制联调
 
-Fall 2024 - Fall 2025 · 大学生研究计划
+### iGEM：Wiki 开发与运维
 
-- 针对电力 / 交通 / 气象场景，提出DoubleCNN 通道感知模型，建模多变量时序通道关联
-- 完成数据预处理、模型训练、 Ablation 实验与结果验证全流程
-- 指导教师：宋骐（USTC - LINKE实验室）
+2025 · 国际基因工程机器大赛 - 团队金奖
 
-### RoboGame 2025 机器人视觉系统
+- 前端工具：开发 Markdown 转 React 组件渲染工具，参与团队 Wiki 前端开发
+- 部署运维：负责项目服务器部署与日常运维
 
-June 2025 - October 2025 · 校学生机器人大赛 - 二等奖
+## 个人与开源项目 · PERSONAL & OPEN-SOURCE PROJECTS
 
-- 团队机器人视觉负责成员，基于 OrangePi 搭建机器人实时视觉定位与姿态识别系统
-- 完成 TTL 串口上下位机通信、视觉算法部署与自动化控制联调
+### DeepSeek Harness 插件
 
-### iGEM国际基因工程机器大赛
+2026
 
-January 2025 - October 2025 · 运维组成员 - 金奖
+#### dsh-auto-workflow
 
-- 开发 Markdown 转 React 组件渲染工具，支撑团队 Wiki 成果展示网页
-- 负责服务器部署、运维以及一部分网页前端开发工作
+工作流插件，允许用户用自然语言自定义工作流节点图，原生提供依托 github 的自动开发工作流。
 
-## Recent Projects and Open Source Contributions
+- [lyingloong.github.io/dsh-auto-workflow](https://lyingloong.github.io/dsh-auto-workflow/)
+- [github.com/lyingloong/dsh-auto-workflow](https://github.com/lyingloong/dsh-auto-workflow)
 
-### StS Agent & ActionRecorder
+#### dsh-llm-pool
 
-An open-source toolkit for evaluating language-model agents on fixed seeds in the original Slay the Spire. Its companion mod, ActionRecorder, captures player actions and game states as JSONL.
+将多家服务商的模型编入可配置的模型池，提供统一的调用接口，支持缓存优先、负载均衡和故障切换。
 
-- [Code](https://github.com/lyingloong/sts-agent)
+- [lyingloong.github.io/dsh-llm-pool](https://lyingloong.github.io/dsh-llm-pool/)
+- [github.com/lyingloong/dsh-llm-pool](https://github.com/lyingloong/dsh-llm-pool)
 
-### dsh-llm-pool
+### Mirally - Personal Agent
 
-A DSH plugin for building configurable model pools from multiple providers — each pool acts as one virtual provider, with session stickiness, load balancing, and pre-first-token failover.
+2026
 
-- [Project](https://lyingloong.github.io/dsh-llm-pool/)
-- [Code](https://github.com/lyingloong/dsh-llm-pool)
+面向 Windows 的桌面个人智能体。支持长期记忆、跨会话检索和多端使用。
 
-### dsh-auto-workflow
+- [lyingloong.github.io/Mirally](https://lyingloong.github.io/Mirally/)
 
-A DeepSeek Harness plugin for persistent, concurrent workflows — agents, commands, HTTP calls, and Human decisions in one durable node graph.
+### 游戏 Agent 与模组
 
-- [Project](https://lyingloong.github.io/dsh-auto-workflow/)
-- [Code](https://github.com/lyingloong/dsh-auto-workflow)
+2025 - 2026
 
-### Mirally
+#### StS Agent & ActionRecorder（2026）
 
-A personal agent designed to go beyond chat — with long-term context, multi-step planning, and tool use.
+搭建《杀戮尖塔》自动游玩 Agent。配套模组 ActionRecorder 将玩家操作和游戏状态记录为 JSONL。
 
-- [Project](https://lyingloong.github.io/Mirally/)
+- [github.com/lyingloong/sts-agent](https://github.com/lyingloong/sts-agent)
+- [github.com/lyingloong/sts-action-recorder](https://github.com/lyingloong/sts-action-recorder)
 
-### Nine Sword Techniques
+#### Nine Sword Techniques（2025）
 
-A Slay the Spire mod featuring nine sword techniques, the Muzixi character, and new game content.
+《杀戮尖塔》游戏模组，提供额外的游戏内容。
 
-- [Project](https://lyingloong.github.io/nine-sword-techniques-sts-mod/)
-- [Code](https://github.com/lyingloong/nine-sword-techniques-sts-mod)
-- [Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3554467601)
+- [lyingloong.github.io/nine-sword-techniques-sts-mod](https://lyingloong.github.io/nine-sword-techniques-sts-mod/)
+- [github.com/lyingloong/nine-sword-techniques-sts-mod](https://github.com/lyingloong/nine-sword-techniques-sts-mod)
 
-## Awards
+## 荣誉奖项 · HONORS & AWARDS
 
 - 安徽省 AI+ 信息素养大赛 二等奖（2026）
 - 美国大学生数学建模竞赛 MCM Honorable Mention（2026）
@@ -148,10 +130,10 @@ A Slay the Spire mod featuring nine sword techniques, the Muzixi character, and 
 - 安徽省揭榜挂帅挑战杯 一等奖 / 擂主（2025）
 - iGEM 国际基因工程机器大赛团队金奖（2025）
 - 校学生机器人大赛（RoboGame）二等奖（2025）
-- 唐仲英德育奖学金（2024、2025 获奖，2023–2025 学年）
-- 优秀学生奖学金 铜奖（2024、2025 获奖，2023–2025 学年）
+- 唐仲英德育奖学金（2025、2024）
+- 优秀学生奖学金 铜奖（2025、2024）
 - 第二届余庆杯校园软件设计竞赛 优胜奖（2024）
-- 国家励志奖学金（2024 获奖，2023–2024 学年）
-- 优秀新生奖学金 金奖（2023）
-- 全国中学生物理竞赛（CPhO）山东省二等奖（2022）
+- 国家励志奖学金（2024）
 - 校学生机器人大赛（RoboGame）优胜奖（2024）
+- 优秀新生奖学金 金奖（2023）
+- 全国中学生物理竞赛-CPhO 山东省二等奖（2022）

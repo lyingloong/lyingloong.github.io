@@ -17,8 +17,13 @@ and the Education layout uses `cv/education.tex.erb`.
 Edit [`cv/education.md`](cv/education.md) or [`cv/professional.md`](cv/professional.md)
 to update the corresponding CV. Each file contains the complete copy for its own
 PDF. Keep the order of the `##` sections so each keeps its layout. Use `###`
-for roles and projects, `date · location or subtitle` for their metadata, and
-`-` bullets for details.
+for roles and projects, `date · location or subtitle` for experience metadata,
+and `-` bullets for details. In the Professional CV's personal-project section,
+put a date paragraph immediately after each project heading, followed by its
+description paragraph. To list multiple related projects under one dated entry,
+use `####` subheadings, each with its own description and links. End an award
+entry with its year in parentheses, e.g. `（2025）` or `（2025、2024）`, to show
+the years in a right-aligned column beside the award names.
 
 Building requires Ruby 3, XeLaTeX, latexmk, TikZ, and the TeX Live Chinese
 language and recommended font packages. On Debian or Ubuntu, install them with

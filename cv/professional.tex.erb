@@ -1,16 +1,3 @@
-\begin{resumeSection}{<%= tex(skills_section.first) %>}
-<% unless skills_summary.empty? -%>
-  <%= paragraphs_tex(skills_summary) %>\par
-<% end -%>
-<% unless skill_rows.empty? -%>
-  \begin{tabular}{@{}>{\bfseries}l@{\hspace{6ex}}l}
-<% skill_rows.each_with_index do |(label, text), index| -%>
-    <%= inline_tex(label) %> & <%= inline_tex(text) %><%= '\\' * 2 if index < skill_rows.length - 1 %>
-<% end -%>
-  \end{tabular}
-<% end -%>
-\end{resumeSection}
-
 <% unless publications.empty? -%>
 \begin{resumeSection}{<%= tex(publication_section.first) %>}
 <% publications.each do |authors, *citation| -%>
@@ -28,13 +15,30 @@
   <%= paragraphs_tex(recent_summary) %>\par
 <% end -%>
 <% contributions.each do |contribution| -%>
-  \needspace{3\baselineskip}
-  \textbf{<%= inline_tex(contribution.fetch("title")) %>}\enspace
-  <%= inline_tex(contribution.fetch("description")) %>
-<% unless contribution.fetch("links").empty? -%>
-  \enspace <%= contribution.fetch("links").map { |entry| inline_tex(entry) }.join(' \enspace ') %>
+<% parts = contribution.fetch("parts") -%>
+  \needspace{4\baselineskip}
+  \textbf{<%= inline_tex(contribution.fetch("title")) %>}\hfill
+  <%= inline_tex(contribution.fetch("date")) %>\par\nobreak
+  \begin{resumeBulletList}{%
+<% unless parts.any? { |part| part.fetch("title") } -%>
+    \setlength{\leftmargin}{0pt}%
 <% end -%>
-  \par
+    \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}}
+<% parts.each do |part| -%>
+<% if part.fetch("title") -%>
+  \item \textbf{<%= inline_tex(part.fetch("title")) %>}\enspace
+<% else -%>
+  \item[]
+<% end -%>
+  <%= paragraphs_tex(part.fetch("description")) %>\par
+<% unless part.fetch("links").empty? -%>
+  \nobreak
+  {\small\ttfamily\raggedright\setlength{\parskip}{0pt}%
+    \noindent <%= part.fetch("links").map { |entry| inline_tex(entry) }.join(' \quad ') %>\par}
+<% end -%>
+<% end -%>
+  \end{resumeBulletList}
 <% end -%>
 \end{resumeSection}
 
@@ -42,7 +46,10 @@
 <% unless awards_summary.empty? -%>
   <%= paragraphs_tex(awards_summary) %>\par
 <% end -%>
-  <%= awards.map { |award| inline_tex(award) }.join("\\\\\n  ") %>
+  \begingroup
+  \setlength{\rightskip}{0.45\linewidth}%
+  <%= awards.map { |award| award_tex(award) }.join("\\\\\n  ") %>\par
+  \endgroup
 \end{resumeSection}
 
 % Optional entries kept for future CV versions.

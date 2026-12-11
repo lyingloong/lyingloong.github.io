@@ -57,6 +57,13 @@ def inline_link_group(line, first_separator: " ")
   formatted_text + first_separator + links.map { |entry| inline_tex(entry) }.join(' \enspace ')
 end
 
+def award_tex(line)
+  date = line.match(/[（(](\d{4}[^（）()]*)[）)]\z/)
+  return inline_tex(line) unless date
+
+  "#{inline_tex(date.pre_match.rstrip)}\\quad\\hfill\\mbox{#{inline_tex(date[1])}}"
+end
+
 def render_template(name, context)
   template = CV_DIR.join("#{name}.tex.erb")
   renderer = ERB.new(template.read(encoding: "UTF-8"), trim_mode: "-")
@@ -113,17 +120,11 @@ abort "Expected a name heading and an affiliation in #{path}" unless heading&.st
 name = heading.delete_prefix("# ")
 
 if variant == "professional"
-  abort "Expected seven sections in #{path}" unless sections.length == 7
+  abort "Expected six sections in #{path}" unless sections.length == 6
 
-  education_section, skills_section, publication_section, internship_section, project_section, recent_section, award_section = sections
+  education_section, publication_section, internship_section, project_section, recent_section, award_section = sections
   contacts = header_lines.join(" · ").split(" ⋄ ")
   education_entries = markdown_paragraphs(education_section.last)
-  skills_summary, skills_sections = markdown_sections(skills_section.last, "###")
-  skill_rows = skills_sections.flat_map do |title, body|
-    description, bullets = markdown_bullets(body)
-    rows = [description, *bullets].reject(&:empty?)
-    rows.each_with_index.map { |row, index| [index.zero? ? title : "", row] }
-  end
   publications = markdown_paragraphs(publication_section.last)
   experience_sections = [internship_section, project_section].map do |title, body|
     summary, roles = markdown_sections(body, "###")
@@ -131,8 +132,23 @@ if variant == "professional"
   end
   recent_summary, contribution_sections = markdown_sections(recent_section.last, "###")
   contributions = contribution_sections.map do |title, body|
-    description, links = markdown_bullets(body)
-    { "title" => title, "description" => description, "links" => links }
+    group_intro, subproject_sections = markdown_sections(body, "####")
+    date, description = group_intro.split(/\n[ \t]*\n/, 2)
+    abort "Expected a date for #{title} in #{path}" unless date && !date.empty?
+
+    parts = []
+    if description && !description.empty?
+      text, links = markdown_bullets(description)
+      abort "Expected a description for #{title} in #{path}" if text.empty?
+      parts << { "title" => nil, "description" => text, "links" => links }
+    end
+    subproject_sections.each do |subtitle, subbody|
+      text, links = markdown_bullets(subbody)
+      abort "Expected a description for #{subtitle} in #{path}" if text.empty?
+      parts << { "title" => subtitle, "description" => text, "links" => links }
+    end
+    abort "Expected a description or subprojects for #{title} in #{path}" if parts.empty?
+    { "title" => title, "date" => date, "parts" => parts }
   end
   awards_summary, awards = markdown_bullets(award_section.last)
 

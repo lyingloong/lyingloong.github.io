@@ -70,17 +70,24 @@
   \end{list}%
 }
 
+\newenvironment{resumeBulletList}[1]{%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.4em}%
+    \setlength{\labelwidth}{0.8em}\setlength{\labelsep}{0.6em}%
+    #1%
+  }%
+}{\end{list}}
+
 % Supply the entry title, date, and subtitle. Leave the subtitle empty to omit it.
 \newenvironment{resumeEntry}[3]{%
   \needspace{4\baselineskip}%
   % The line break removes the final space, leaving one space after the date.
   \textbf{#1} \hfill {#2}\space\space
   \ifthenelse{\equal{#3}{}}{}{\\\emph{#3}}%
-  \begin{list}{$\cdot$}{%
-    \setlength{\leftmargin}{1em}%
+  \begin{resumeBulletList}{%
     \setlength{\itemsep}{-0.5em}%
     \vspace{-0.5em}%
   }%
 }{%
-  \end{list}%
+  \end{resumeBulletList}%
 }
