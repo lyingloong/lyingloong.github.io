@@ -21,6 +21,10 @@ Yunlong Liu, Pengfei Zhou, **Hao Wang**, Zhiqiang Qin, Ji Wu, Wangqiu Zhou, Gang
 
 ## 实习经历 · INTERNSHIPS
 
+### 合肥畅合能源科技有限公司 - 智能体工程师实习生
+
+2026.12 – 至今 · 安徽合肥
+
 ### 寒武纪科技 - 高性能计算库开发实习生
 
 2026.04 – 2026.09 · 安徽合肥

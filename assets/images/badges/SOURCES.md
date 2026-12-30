@@ -8,6 +8,15 @@
 - Format and dimensions: PNG, 240 × 94 pixels, RGBA.
 - Downloaded on 2026-11-06. The original image is preserved without cropping, recoloring, or resizing.
 
+## Changhe Energy
+
+- Official website: http://www.hfch.cn/
+- Original full-color logo asset used by the website header: https://omo-oss-image.thefastimg.com/portal-saas/pg2024112013292385525/cms/image/7b77b442-b6eb-461e-b53c-03488aab64a8.png
+- Local file: `changhe.png`
+- Format and dimensions: PNG, 456 × 80 pixels, RGBA.
+- Downloaded on 2026-12-30. The original image is preserved without cropping, recoloring, or resizing.
+- Display derivative: `normalized/changhe.png` contains the 96 × 80 emblem at the left of the full lockup, cropped from the original and scaled proportionally with Lanczos filtering to 120 × 100 pixels. The transparent background and original colors are retained. It is displayed with `logo_variant: symbol` so the emblem stays legible at the homepage's small logo size.
+
 ## Display assets
 
 The files under `normalized/` are derived from the matching original files in

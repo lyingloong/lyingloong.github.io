@@ -91,3 +91,11 @@
 }{%
   \end{resumeBulletList}%
 }
+
+% An entry without bullets, e.g. a newly started role whose details are not yet available.
+\newenvironment{resumeEntryPlain}[3]{%
+  \needspace{4\baselineskip}%
+  % The line break removes the final space, leaving one space after the date.
+  \textbf{#1} \hfill {#2}\space\space
+  \ifthenelse{\equal{#3}{}}{}{\\\emph{#3}}%
+}{\par}
