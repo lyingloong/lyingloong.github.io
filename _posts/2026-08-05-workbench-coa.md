@@ -1,5 +1,6 @@
 ---
 layout: post
+ai_disclosure: ai-assisted
 title: "DR-CoA: Reflection and Replanning for Tool-Using Agents"
 description: "An experiment on tool-call side effects and plan revision in WorkBench."
 tags: [agents, tool-use, reflection, workbench]

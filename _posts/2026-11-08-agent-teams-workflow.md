@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: zh-CN
+ai_disclosure: ai-written
 title: "基于 dsh-agent-teams 的自动开发流：实现、运行结果与问题"
 description: "记录基于 dsh-agent-teams 的自动开发流实现与运行结果：角色划分、任务契约、PR 流程，以及约 40 个 PR 后暴露的状态与调度问题。"
 tags: [dsh, agent, workflow]

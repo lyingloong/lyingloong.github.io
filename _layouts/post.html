@@ -9,6 +9,13 @@ layout: default
   {% assign translation = translations | where: "lang", target_lang | first %}
 {% endif %}
 
+{% assign ai_disclosure_label = '' %}
+{% if page.ai_disclosure == 'ai-written' %}
+  {% assign ai_disclosure_label = 'AI-written' %}
+{% elsif page.ai_disclosure == 'ai-assisted' %}
+  {% assign ai_disclosure_label = 'AI-assisted writing' %}
+{% endif %}
+
 <article class="blog-post">
     <a class="blog-back-link" href="{{ '/blog/' | relative_url }}"><span aria-hidden="true">&larr;</span> Back to Blog</a>
     <header class="blog-post-header">
@@ -49,5 +56,10 @@ layout: default
 
     <div class="blog-post-content" id="post-content">
         {{ content }}
+        {% if ai_disclosure_label != '' %}
+        <footer class="post-ai-disclosure">
+            <span class="post-ai-disclosure-tag" role="note">{{ ai_disclosure_label }}</span>
+        </footer>
+        {% endif %}
     </div>
 </article>

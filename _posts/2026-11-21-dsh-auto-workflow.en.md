@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+ai_disclosure: ai-written
 title: "dsh-auto-workflow: Moving Multi-Agent Workflows Out of the Session"
 description: "dsh-auto-workflow is a persistent node-graph plugin for DeepSeek Harness. This note explains how it schedules agents, concurrency, and Human decisions, and walks through the bundled GitHub development flow."
 tags: [dsh, agent, workflow]

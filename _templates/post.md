@@ -3,6 +3,8 @@ title: "Your post title"
 description: "A short description of the question or idea explored in this post."
 tags: [research]
 published: false
+# Required: ai-written or ai-assisted.
+ai_disclosure: ai-assisted
 # summary: >-
 #   An optional short summary of the main finding or argument.
 # updated: 2026-11-06

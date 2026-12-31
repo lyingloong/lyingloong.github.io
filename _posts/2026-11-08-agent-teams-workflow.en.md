@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: en
+ai_disclosure: ai-written
 title: "Automated Development Workflow with dsh-agent-teams: Implementation, Results, and Issues"
 description: "A record of an automated development workflow built with dsh-agent-teams: roles, task contracts, PR boundaries, and the state and scheduling issues exposed after roughly 40 PRs."
 tags: [dsh, agent, workflow]

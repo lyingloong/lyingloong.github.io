@@ -1,6 +1,7 @@
 ---
 layout: post
 lang: zh-CN
+ai_disclosure: ai-written
 title: "dsh-auto-workflow：把多 agent 工作流从会话里拿出来"
 description: "dsh-auto-workflow 是 DSH 的持久化节点图插件。本文介绍它如何调度 agent、并发和 Human 决策，以及仓库自带的 GitHub 开发流示例。"
 tags: [dsh, agent, workflow]

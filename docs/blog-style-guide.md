@@ -13,6 +13,7 @@ and URL. Keep the title and a short description in front matter.
 - `summary`: optional Markdown text summarizing the main finding or argument.
 - `updated`: optional `YYYY-MM-DD` date for a substantive revision. Set it manually.
 - `lang`: defaults to `en`; use `zh-CN` for a Chinese article.
+- `ai_disclosure`: required; use `ai-written` or `ai-assisted`.
 - `toc`: defaults to `true`; set it to `false` for a short note.
 - `published: false`: keeps a draft out of the public site.
 
@@ -20,6 +21,10 @@ The defaults already set `layout: post` and `navbar_title: Blog`. The table of
 contents is generated from second- and third-level headings when JavaScript is
 available. Without JavaScript, the article remains readable and the empty table
 of contents stays hidden.
+
+Every post rendered with the shared layout ends with one compact tag:
+`AI-written` or `AI-assisted writing`. Do not add the notice to the Markdown
+body.
 
 ## Structure and prose
 
