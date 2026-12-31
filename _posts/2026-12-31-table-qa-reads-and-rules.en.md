@@ -18,20 +18,21 @@ I recently took part in this year's final quarterly Tianchi–Zhihu Zhixuetang L
 
 ## Architecture
 
-I used Codex (`gpt-6.3-astra`) to develop the system. At first, I sent the model a full page and its questions and took the answers as they came back. I soon noticed that the model could find the right cell and still miss the sign of an amount.
+I built the table QA system primarily with Codex (`gpt-6.3-astra`). Figure 1 shows how the final version answers a question.
 
-So I had two Qwen models read the tables again in different ways. For images, I varied the resolution. For PDFs, I could give the model both the page image and the embedded text. Of the nine passes, `qwen3.8-fp8-125BA6B-256K` handled six and `qwen4-BF16-35B-A3B-1M` handled three. Each question went through only the passes that applied to it.
-
-The program checked the answers against the text and layout of the table and looked for agreement across models. In Figure 1, parentheses indicate a negative amount, but the first pass read `(100)` as `100`. Both models returned `−100` on a second look, so the program corrected the sign.
+1. **Initial review**. The model reads full pages and answers each document’s questions in batches. It takes a second, independent pass at questions that require reasoning or multiple fields. If the answers disagree, it reviews that question on its own.
+2. **Nine passes**. Two Qwen models split nine ways of reading the table. `qwen3.8-fp8-125BA6B-256K` handles six and `qwen4-BF16-35B-A3B-1M` handles three. The system selects passes based on the document and question type, such as reading an image at a different resolution or using a PDF’s text layer alongside the page image. It checks the candidates, including the answer from the initial review, against the original table.
+3. **Layout checks**. The system uses column headers and dividing lines to locate fields. If a scan cuts off part of an amount, it looks for the full number elsewhere on the same page.
+4. **Language labels**. For questions about the languages in a table, the system uses consistent labels such as “英语” (English) and “中文和英语” (Chinese and English).
 
 <figure>
-  <a href="{{ '/assets/images/blog/table-qa-method-en.webp' | relative_url }}" aria-label="Enlarge the sign check example">
+  <a href="{{ '/assets/images/blog/table-qa-method-en.webp' | relative_url }}" aria-label="Enlarge the table QA diagram">
     <picture>
-      <source media="(max-width: 580px)" srcset="{{ '/assets/images/blog/table-qa-method-en-mobile.webp' | relative_url }}" width="1080" height="576">
-      <img src="{{ '/assets/images/blog/table-qa-method-en.webp' | relative_url }}" alt="The cell shows (100). The initial answer was 100. Qwen3.8 returned 100 and −100, and Qwen4 returned −100. The sign check selected −100." width="2160" height="576">
+      <source media="(max-width: 580px)" srcset="{{ '/assets/images/blog/table-qa-method-en-mobile.webp' | relative_url }}" width="1080" height="900">
+      <img src="{{ '/assets/images/blog/table-qa-method-en.webp' | relative_url }}" alt="Given an image or PDF and a question, the system checks the answer from the initial review and results from six Qwen3.8 passes and three Qwen4 passes against the table to select the final answer." width="2160" height="600">
     </picture>
   </a>
-  <figcaption>Figure 1. Three more reads to check the sign of an amount.</figcaption>
+  <figcaption class="centered">Figure 1. Table QA workflow.</figcaption>
 </figure>
 
 ## Results
@@ -45,7 +46,7 @@ The model-only baseline was never scored separately. The first version with a re
       <img src="{{ '/assets/images/blog/table-qa-scores-en.webp' | relative_url }}" alt="The baseline is blank. The score rose from 76.8 with initial review to 79.7 with nine passes, 80.0 with layout checks, and 81.8 with standardized language labels." width="2160" height="816">
     </picture>
   </a>
-  <figcaption>Figure 2. Score progression.</figcaption>
+  <figcaption class="centered">Figure 2. Score progression.</figcaption>
 </figure>
 
 ## By the way

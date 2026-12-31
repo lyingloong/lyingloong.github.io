@@ -17,20 +17,21 @@ toc: false
 
 ## 架构
 
-我主要用 Codex（`gpt-6.3-astra`）迭代这套方案。最初，我把整页表格和问题一起发给模型，直接采用它的答案。后来发现，即使模型找对了单元格，也可能把金额的正负号读错。
+我主要用 Codex（`gpt-6.3-astra`）实现了这套表格问答系统。图 1 展示了最终版的处理流程。
 
-于是我让两个千问模型换几种方式重新读表。处理图片时，可以换个分辨率再读。处理 PDF 时，可以让模型同时看页面和文字层。这样一共设计了九路复读，`qwen3.8-fp8-125BA6B-256K` 负责六路，`qwen4-BF16-35B-A3B-1M` 负责三路，具体用哪几路取决于文档和题型。
-
-程序会对照原表的文字、行列位置和各路读数，判断要不要修改初答。比如图 1 中的财务报表用括号表示负数，初答却把 `(100)` 读成了 `100`。两款模型在复读时都给出过 `−100`，程序便据此修正了符号。
+1. **初步复核**。模型读取整页表格，批量回答同一份文档里的问题。对于需要推理或提取多个字段的题目，模型会独立再答一次。两次答案不一致时，再单独复核这道题。
+2. **九路复读**。两款千问模型分担九种读表方式，`qwen3.8-fp8-125BA6B-256K` 负责六路，`qwen4-BF16-35B-A3B-1M` 负责三路。每道题按文档和题型选用其中几路，例如换分辨率读图，或结合 PDF 文字层读表。程序对照原表，从初步复核和各路复读的结果中选出答案。
+3. **版面校验**。程序根据列名和分组线定位字段。遇到扫描件中被截断的金额，还会查找同页其他位置出现的完整数字来补全。
+4. **统一语言名称**。对于询问表格使用了哪些语言的题目，统一用“英语”“中文和英语”等名称作答。
 
 <figure>
-  <a href="{{ '/assets/images/blog/table-qa-method-zh.webp' | relative_url }}" aria-label="放大金额复核示例">
+  <a href="{{ '/assets/images/blog/table-qa-method-zh.webp' | relative_url }}" aria-label="放大表格问答流程图">
     <picture>
-      <source media="(max-width: 580px)" srcset="{{ '/assets/images/blog/table-qa-method-zh-mobile.webp' | relative_url }}" width="1080" height="576">
-      <img src="{{ '/assets/images/blog/table-qa-method-zh.webp' | relative_url }}" alt="表中金额为 (100)。初答为 100，Qwen3.8 两次读出 100 和 −100，Qwen4 读出 −100，复核后取 −100。" width="2160" height="576">
+      <source media="(max-width: 580px)" srcset="{{ '/assets/images/blog/table-qa-method-zh-mobile.webp' | relative_url }}" width="1080" height="900">
+      <img src="{{ '/assets/images/blog/table-qa-method-zh.webp' | relative_url }}" alt="输入图片或 PDF 和问题。程序汇总初步复核结果、Qwen3.8 的六路复读和 Qwen4 的三路复读，对照原表选出最终答案。" width="2160" height="600">
     </picture>
   </a>
-  <figcaption>图 1｜用三次复读核对金额的正负号。</figcaption>
+  <figcaption class="centered">图 1｜表格问答流程。</figcaption>
 </figure>
 
 ## 结果
@@ -44,7 +45,7 @@ toc: false
       <img src="{{ '/assets/images/blog/table-qa-scores-zh.webp' | relative_url }}" alt="纯模型基线留空。初步复核 76.8 分，加入九路复读后 79.7 分，增加版面校验后 80.0 分，统一语言名称后 81.8 分。" width="2160" height="816">
     </picture>
   </a>
-  <figcaption>图 2｜线上得分演进。</figcaption>
+  <figcaption class="centered">图 2｜线上得分演进。</figcaption>
 </figure>
 
 ## By the way
