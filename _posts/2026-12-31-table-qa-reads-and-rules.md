@@ -3,10 +3,8 @@ layout: post
 lang: zh-CN
 ai_disclosure: ai-assisted
 title: "知学堂大模型挑战赛记录"
-description: "用两个千问模型解答 89 份文档里的 908 道表格题。"
 tags: [table-qa, document-understanding, qwen, ensemble]
 translation_key: table-qa-reads-and-rules
-toc: false
 ---
 
 最近试着参加了今年最后一个季度的天池-知乎知学堂大模型挑战赛，本文权作记录。

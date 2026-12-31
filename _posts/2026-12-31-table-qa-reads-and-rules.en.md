@@ -3,11 +3,9 @@ layout: post
 lang: en
 ai_disclosure: ai-assisted
 title: "Notes from the Zhixuetang LLM Challenge"
-description: "Using two Qwen models to answer 908 questions about tables in 89 documents."
 tags: [table-qa, document-understanding, qwen, ensemble]
 translation_key: table-qa-reads-and-rules
 permalink: /2026/12/31/table-qa-reads-and-rules/en.html
-toc: false
 ---
 
 I recently took part in this year's final quarterly Tianchi–Zhihu Zhixuetang LLM Challenge. This post is a record of that attempt.
